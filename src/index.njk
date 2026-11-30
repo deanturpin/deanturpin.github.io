@@ -38,19 +38,6 @@ title: Dean Turpin — System Architect, C++ and Audio Developer
 </header>
 
 <main>
-  {# True figures, large, as the rhythm between the opening and the detail #}
-  <section class="figures" aria-label="In numbers">
-    <div><b>10</b><span>top level domains, and counting</span></div>
-    <div><b>2009</b><span>the year germs.dev started logging</span></div>
-    {#- Repositories without a workflow have no build to count #}
-    {%- set ci = { passing: 0, total: 0 } %}
-    {%- for repo in activeDev %}{% if repo.status != "none" %}
-      {%- set ci = { passing: ci.passing + (1 if repo.status == "success" else 0), total: ci.total + 1 } %}
-    {%- endif %}{% endfor %}
-    <div><b>{{ ci.passing }}/{{ ci.total }}</b><span>builds green across the latest repositories</span></div>
-    <div><b>24</b><span>GitLab pipelines, now retired</span></div>
-  </section>
-
   <h2 class="section-title" id="highlights">Highlights</h2>
 
   {# Cards of different widths, alternating: the newest apps first, then the flagship dark across the page #}
